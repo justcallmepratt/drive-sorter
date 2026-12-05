@@ -1,0 +1,8 @@
+# Inventories, plans and journals name your files and folders. Keep them out of the repo.
+drive_inventory.jsonl
+drive_journal.jsonl
+drive_rules.json
+move_plan.csv
+duplicates.csv
+folder_overlap.csv
+__pycache__/
