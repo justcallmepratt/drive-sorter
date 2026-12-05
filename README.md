@@ -52,17 +52,29 @@ modifiedTime, createdTime, canMove`.
 With Claude: package `skill/drive-organizer` as a `.skill` file and add it, or open this repo in
 Claude Code and ask it to follow `skill/drive-organizer/SKILL.md`.
 
+## Run it locally
+
+Needs Python 3.11 or later (CI uses 3.12) and `make`; nothing to install.
+
+```sh
+make verify   # the same check CI runs
+make help     # list targets
+```
+
 ## Testing and quality
 
 ```sh
-python -m unittest discover -s skill/drive-organizer/scripts -p "test_*.py"
+make verify
 ```
 
 Five unit tests cover version-name cleaning, duplicate clusters and keeper choice, folder overlap,
 sensitive-file handling and the journal's undo plan. CI ([`tests.yml`](.github/workflows/tests.yml))
 runs them on every push and pull request. Python standard library only; no dependencies.
 
-## Where to look
+## Architecture
+
+Claude reads and moves files through its Google Drive connector; the standard-library Python script `drive_tool.py` does the deterministic work on local files (`dupes`, `classify`, `log`, `summary`, `undo`). Every move is journalled before it happens, so any run can be undone by its id. `SKILL.md` sets the order: inventory, rules, Claude's judgement on the leftovers, your approval, then moves.
+
 
 | Feature | File |
 |---|---|
